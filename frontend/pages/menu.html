@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>EDUKI - Menú de Juegos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+    <link rel="stylesheet" href="/frontend/css/menu.css" />
+  </head>
+  <body class="pagina">
+    <main class="menu">
+      <eduki-logo></eduki-logo>
+
+      <eduki-mascot></eduki-mascot>
+
+      <p id="menu-estado" class="menu-estado" role="status">
+        Cargando juegos… ⏳
+      </p>
+      <button
+        type="button"
+        id="menu-reintentar"
+        class="btn-3d btn-reintentar"
+        hidden
+      >
+        Reintentar
+      </button>
+
+      <nav id="game-grid" class="juegos" aria-label="Juegos"></nav>
+
+      <eduki-back label="ATRÁS" href="/frontend/pages/roles.html"></eduki-back>
+    </main>
+
+    <dialog id="game-modal" class="nivel-modal" aria-labelledby="modal-title">
+      <div class="nivel-caja">
+        <button
+          type="button"
+          id="modal-cerrar"
+          class="nivel-cerrar"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+
+        <div id="modal-header" class="nivel-cabecera pop-in">
+          <span id="modal-emoji" class="juego-emoji" aria-hidden="true"></span>
+          <h2 id="modal-title" class="nivel-titulo"></h2>
+        </div>
+
+        <div id="level-panel" class="nivel-panel pop-in">
+          <p class="nivel-pregunta">¿Qué nivel eliges? 🤔</p>
+          <div id="level-list" class="nivel-lista"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/frontend/js/core/utils.js"></script>
+    <script src="/frontend/js/core/voz.js"></script>
+    <script src="/frontend/js/components/fondo.js"></script>
+    <script src="/frontend/js/components/logo.js"></script>
+    <script src="/frontend/js/components/mascota.js"></script>
+    <script src="/frontend/js/components/atras.js"></script>
+    <script src="/frontend/js/menu.js"></script>
+  </body>
+</html>

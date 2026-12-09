@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>EDUKI - Selecciona tu perfil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+    <link rel="stylesheet" href="/frontend/css/roles.css" />
+  </head>
+  <body class="pagina">
+    <main class="roles">
+      <eduki-logo></eduki-logo>
+
+      <eduki-mascot></eduki-mascot>
+
+      <div class="roles-tarjetas">
+        <button
+          type="button"
+          id="btn-estudiante"
+          class="card-profile card-profile--estudiante"
+        >
+          <span class="card-etiqueta">Aprende jugando</span>
+
+          <span class="card-avatar">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="45" r="28" fill="#FFD166" />
+              <path
+                d="M 22 40 C 20 15, 80 15, 78 40 C 78 20, 22 20, 22 40 Z"
+                fill="#2B2D42"
+              />
+              <path d="M 20 40 Q 15 65 25 75 Q 30 50 25 40 Z" fill="#2B2D42" />
+              <path d="M 80 40 Q 85 65 75 75 Q 70 50 75 40 Z" fill="#2B2D42" />
+              <circle cx="40" cy="42" r="3.5" fill="#1D3557" />
+              <circle cx="60" cy="42" r="3.5" fill="#1D3557" />
+              <path
+                d="M 42 53 Q 50 62 58 53"
+                stroke="#D90429"
+                stroke-width="3"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <circle cx="35" cy="48" r="3" fill="#FF8FA3" opacity="0.6" />
+              <circle cx="65" cy="48" r="3" fill="#FF8FA3" opacity="0.6" />
+              <path
+                d="M 32 72 Q 50 68 68 72 L 75 95 L 25 95 Z"
+                fill="#EF476F"
+              />
+              <polygon points="45,70 55,70 50,82" fill="#FFD166" />
+            </svg>
+          </span>
+
+          <span class="card-nombre">Estudiante</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-maestro"
+          class="card-profile card-profile--maestro"
+        >
+          <span class="card-etiqueta">Gestión y clases</span>
+
+          <span class="card-avatar">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="45" r="28" fill="#FFD166" />
+              <path
+                d="M 22 38 C 25 15, 75 15, 78 38 C 65 25, 35 25, 22 38 Z"
+                fill="#1D3557"
+              />
+              <circle
+                cx="40"
+                cy="42"
+                r="8"
+                stroke="#1D3557"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <circle
+                cx="60"
+                cy="42"
+                r="8"
+                stroke="#1D3557"
+                stroke-width="2.5"
+                fill="none"
+              />
+              <line
+                x1="48"
+                y1="42"
+                x2="52"
+                y2="42"
+                stroke="#1D3557"
+                stroke-width="2.5"
+              />
+              <circle cx="40" cy="42" r="2.5" fill="#1D3557" />
+              <circle cx="60" cy="42" r="2.5" fill="#1D3557" />
+              <path
+                d="M 43 54 Q 50 61 57 54"
+                stroke="#1D3557"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path d="M 28 72 L 72 72 L 78 95 L 22 95 Z" fill="#118AB2" />
+              <polygon points="47,72 53,72 50,92" fill="#EF476F" />
+              <polygon points="45,72 55,72 50,77" fill="#FFFFFF" />
+            </svg>
+          </span>
+
+          <span class="card-nombre">Maestro</span>
+        </button>
+      </div>
+
+      <eduki-back label="ATRÁS" href="/frontend/index.html"></eduki-back>
+    </main>
+
+    <div
+      id="teacher-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="teacher-titulo"
+      hidden
+    >
+      <form id="teacher-form" class="modal-caja modal-caja--maestro" novalidate>
+        <button
+          type="button"
+          id="teacher-cerrar"
+          class="modal-cerrar"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+
+        <span class="modal-icono modal-icono--maestro" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="9" cy="7.5" r="4" fill="currentColor" />
+            <path
+              fill="currentColor"
+              d="M1.5 20.5c0-3.6 3.2-6 7.5-6 .9 0 1.7.1 2.5.3-.3.8-.5 1.6-.5 2.5 0 1.2.3 2.2.9 3.2H1.5z"
+            />
+            <path
+              fill="currentColor"
+              d="M17 11.5 22.5 13.6v4c0 2.6-2.2 4.4-5.5 5.4-3.3-1-5.5-2.8-5.5-5.4v-4L17 11.5zm-.8 8.6 3.6-3.6-1-1-2.6 2.6-1.2-1.2-1 1 2.2 2.2z"
+            />
+          </svg>
+        </span>
+
+        <h2 id="teacher-titulo" class="modal-titulo">Zona de Maestro</h2>
+
+        <div class="mae-tabs" role="tablist" aria-label="¿Ya tienes cuenta?">
+          <button
+            type="button"
+            role="tab"
+            id="tab-docente-login"
+            class="mae-tab mae-tab--activa"
+            aria-selected="true"
+          >
+            Ya tengo cuenta
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-docente-registro"
+            class="mae-tab"
+            aria-selected="false"
+          >
+            Soy nuevo
+          </button>
+        </div>
+
+        <div id="teacher-nombre-grupo" hidden>
+          <label class="mae-etiqueta" for="teacher-nombre">
+            <svg
+              class="mae-etiqueta-icono"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.51 5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 17.5c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"
+              />
+            </svg>
+            Nombre:
+          </label>
+          <div class="mae-campo">
+            <input
+              id="teacher-nombre"
+              class="mae-input"
+              type="text"
+              placeholder=" ej. Ernesto Barría "
+              maxlength="80"
+              autocomplete="name"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <label class="mae-etiqueta" for="teacher-email">
+          <svg
+            class="mae-etiqueta-icono"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"
+            />
+          </svg>
+          Correo:
+        </label>
+        <div class="mae-campo">
+          <input
+            id="teacher-email"
+            class="mae-input"
+            type="email"
+            inputmode="email"
+            placeholder=" ej. ernestobarria14@gmail.com "
+            maxlength="120"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+        </div>
+
+        <label class="mae-etiqueta" for="teacher-password">
+          <svg
+            class="mae-etiqueta-icono"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"
+            />
+          </svg>
+          Contraseña
+        </label>
+        <div class="mae-campo">
+          <input
+            id="teacher-password"
+            class="mae-input mae-input--pass"
+            type="password"
+            placeholder="******"
+            maxlength="72"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            id="teacher-ver-pass"
+            class="mae-ojo"
+            aria-label="Mostrar contraseña"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" id="teacher-enviar" class="btn-3d btn-ingresar">
+          <span id="teacher-enviar-texto">INGRESAR AL PANEL</span>
+        </button>
+
+        <p id="teacher-error" class="modal-error" role="alert" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"
+            />
+          </svg>
+          <span id="teacher-error-texto"></span>
+        </p>
+      </form>
+    </div>
+
+    <div
+      id="student-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="student-titulo"
+      hidden
+    >
+      <form
+        id="student-form"
+        class="modal-caja modal-caja--estudiante"
+        novalidate
+      >
+        <button
+          type="button"
+          id="student-cerrar"
+          class="modal-cerrar"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+
+        <span class="modal-icono modal-icono--estudiante" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"
+            />
+          </svg>
+        </span>
+
+        <h2 id="student-titulo" class="modal-titulo">¡Hola, Explorador!</h2>
+
+        <div class="est-tabs" role="tablist" aria-label="¿Ya tienes cuenta?">
+          <button
+            type="button"
+            role="tab"
+            id="tab-login"
+            class="est-tab est-tab--activa"
+            aria-selected="true"
+          >
+            Ya tengo cuenta
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-registro"
+            class="est-tab"
+            aria-selected="false"
+          >
+            Soy nuevo
+          </button>
+        </div>
+
+        <label class="est-etiqueta" for="student-codigo"
+          ><span aria-hidden="true">#️⃣</span> Código de tu salón:</label
+        >
+        <div class="est-campo">
+          <input
+            id="student-codigo"
+            class="est-input est-input--codigo"
+            type="text"
+            placeholder=" Escribe el código aquí "
+            maxlength="12"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+        </div>
+
+        <label class="est-etiqueta" for="student-nombre"
+          ><span aria-hidden="true">😁</span> Tu nombre:</label
+        >
+        <div class="est-campo">
+          <input
+            id="student-nombre"
+            class="est-input"
+            type="text"
+            placeholder="Escribe tu nombre aquí"
+            maxlength="40"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <label class="est-etiqueta" for="student-pin"
+          ><span aria-hidden="true">🔒</span> Tu clave secreta:</label
+        >
+        <div class="est-campo">
+          <input
+            id="student-pin"
+            class="est-input est-input--pin"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            placeholder="* * *"
+            maxlength="3"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="student-ver-pin"
+            class="est-ojo"
+            aria-label="Mostrar clave"
+            aria-pressed="false"
+          >
+            👀
+          </button>
+        </div>
+
+        <fieldset id="student-avatares" class="est-avatares" hidden>
+          <legend class="est-etiqueta">
+            <span aria-hidden="true">👾</span> Elige tu personaje
+          </legend>
+          <div id="student-avatares-lista" class="est-avatares-lista"></div>
+        </fieldset>
+
+        <button type="submit" id="student-enviar" class="btn-3d btn-entrar">
+          <span id="student-enviar-texto">¡ENTRAR A JUGAR!</span>
+        </button>
+
+        <p id="student-error" class="modal-error" role="alert" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"
+            />
+          </svg>
+          <span id="student-error-texto"></span>
+        </p>
+      </form>
+    </div>
+
+    <script src="/frontend/js/core/utils.js"></script>
+    <script src="/frontend/js/core/voz.js"></script>
+    <script src="/frontend/js/components/fondo.js"></script>
+    <script src="/frontend/js/components/logo.js"></script>
+    <script src="/frontend/js/components/mascota.js"></script>
+    <script src="/frontend/js/components/atras.js"></script>
+    <script src="/frontend/js/roles.js"></script>
+  </body>
+</html>

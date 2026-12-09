@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>EDUKI - Sopa de letras</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+    <link rel="stylesheet" href="/frontend/games/shared/juego.css" />
+    <link rel="stylesheet" href="/frontend/games/sopa/sopa.css" />
+  </head>
+  <body class="pagina">
+    <header class="jg-cabecera">
+      <div class="jg-pregunta"><h1 id="question">Busca las palabras</h1></div>
+      <div class="jg-meta">
+        <span id="level-badge" class="jg-insignia"></span>
+        <span id="timer" class="jg-insignia so-tiempo" aria-label="Tiempo"
+          >0:00</span
+        >
+      </div>
+    </header>
+
+    <main class="jg-zona">
+      <div class="so-escena">
+        <div
+          id="lista-izq"
+          class="so-lista so-lista--izq"
+          aria-label="Palabras a buscar"
+        ></div>
+        <div
+          id="board"
+          class="so-tablero"
+          role="grid"
+          aria-label="Sopa de letras"
+        ></div>
+        <div
+          id="lista-der"
+          class="so-lista so-lista--der"
+          aria-label="Palabras a buscar"
+        ></div>
+      </div>
+      <eduki-mascot side message="¡Vamos, busca! 🔍"></eduki-mascot>
+    </main>
+
+    <section class="jg-respuestas so-salir">
+      <eduki-back label="SALIR" href="/frontend/pages/menu.html"></eduki-back>
+    </section>
+
+    <eduki-end href="/frontend/pages/menu.html"></eduki-end>
+
+    <script src="/frontend/js/core/utils.js"></script>
+    <script src="/frontend/js/core/voz.js"></script>
+    <script src="/frontend/games/shared/juego.js"></script>
+    <script src="/frontend/js/components/fondo.js"></script>
+    <script src="/frontend/js/components/mascota.js"></script>
+    <script src="/frontend/js/components/atras.js"></script>
+    <script src="/frontend/js/components/fin.js"></script>
+    <script src="/frontend/games/sopa/sopa.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>EDUKI - Memoria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+    <link rel="stylesheet" href="/frontend/games/shared/juego.css" />
+    <link rel="stylesheet" href="/frontend/games/memoria/memoria.css" />
+  </head>
+  <body class="pagina">
+    <header class="jg-cabecera">
+      <div class="jg-pregunta">
+        <h1 id="question">Encuentra las parejas</h1>
+      </div>
+      <div class="jg-meta">
+        <span id="level-badge" class="jg-insignia">Parejas 0/0</span>
+        <span id="timer" class="mem-tiempo" role="timer" aria-label="Tiempo"
+          >0:00</span
+        >
+      </div>
+    </header>
+
+    <main class="jg-zona">
+      <div id="board" class="mem-tablero" aria-label="Tablero de cartas"></div>
+    </main>
+
+    <section class="jg-respuestas">
+      <div id="options" class="mem-opciones">
+        <eduki-back label="SALIR" href="/frontend/pages/menu.html"></eduki-back>
+      </div>
+    </section>
+
+    <eduki-end href="/frontend/pages/menu.html"></eduki-end>
+
+    <script src="/frontend/js/core/utils.js"></script>
+    <script src="/frontend/js/core/voz.js"></script>
+    <script src="/frontend/games/shared/juego.js"></script>
+    <script src="/frontend/js/components/fondo.js"></script>
+    <script src="/frontend/js/components/mascota.js"></script>
+    <script src="/frontend/js/components/atras.js"></script>
+    <script src="/frontend/js/components/fin.js"></script>
+    <script src="/frontend/games/memoria/memoria.js"></script>
+  </body>
+</html>

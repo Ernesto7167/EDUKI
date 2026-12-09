@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7dd3fc" />
+    <title>EDUKI - Fábrica de palabras</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/frontend/css/styles.css" />
+    <link rel="stylesheet" href="/frontend/games/shared/juego.css" />
+    <link rel="stylesheet" href="/frontend/games/fabrica/fabrica.css" />
+  </head>
+  <body class="pagina">
+    <header class="jg-cabecera">
+      <div class="jg-pregunta"><h1 id="question">Fabrica la palabra</h1></div>
+      <div class="jg-meta">
+        <span id="level-badge" class="jg-insignia"></span>
+        <div id="progress" class="jg-progreso" aria-label="Progreso"></div>
+      </div>
+    </header>
+
+    <main class="jg-zona">
+      <div class="fa-escena">
+        <div class="fa-rueda" style="grid-area: rueda">
+          <span class="fa-flecha" aria-hidden="true"></span>
+          <svg
+            id="wheel"
+            class="fa-rueda-svg"
+            viewBox="0 0 200 200"
+            aria-hidden="true"
+          ></svg>
+        </div>
+
+        <div class="fa-centro" style="grid-area: centro">
+          <button
+            type="button"
+            id="fa-emoji"
+            class="fa-emoji fa-emoji--oculto"
+            aria-label="Dibujo de la palabra"
+          ></button>
+          <div id="fa-caja" class="fa-caja">
+            <div id="fa-slots" class="fa-slots" aria-live="polite"></div>
+            <button
+              type="button"
+              id="fa-borrar"
+              class="fa-borrar"
+              aria-label="Borrar"
+            >
+              ⌫
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="fa-tablero"
+          class="fa-tablero"
+          style="grid-area: tablero"
+          role="group"
+          aria-label="Sílabas"
+        ></div>
+      </div>
+
+      <eduki-mascot side message="¡Piensa y fabrica! 🏭"></eduki-mascot>
+    </main>
+
+    <section class="jg-respuestas">
+      <div id="options" class="fa-opciones">
+        <eduki-back label="SALIR" href="/frontend/pages/menu.html"></eduki-back>
+      </div>
+    </section>
+
+    <eduki-end href="/frontend/pages/menu.html"></eduki-end>
+
+    <script src="/frontend/js/core/utils.js"></script>
+    <script src="/frontend/js/core/voz.js"></script>
+    <script src="/frontend/games/shared/juego.js"></script>
+    <script src="/frontend/js/components/fondo.js"></script>
+    <script src="/frontend/js/components/mascota.js"></script>
+    <script src="/frontend/js/components/atras.js"></script>
+    <script src="/frontend/js/components/fin.js"></script>
+    <script src="/frontend/games/fabrica/fabrica.js"></script>
+  </body>
+</html>

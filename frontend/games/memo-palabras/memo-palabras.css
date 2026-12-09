@@ -1,0 +1,126 @@
+.mp-tiempo {
+  padding: 0.1rem clamp(0.8rem, 2.1vh, 1.3rem);
+  font-size: clamp(0.95rem, min(3.1vh, 4.2vw), 1.35rem);
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(to right, #fb7185, #ef4444);
+  border: 1px solid #fff;
+  border-radius: 9999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-tablero {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--filas, 3), minmax(0, 1fr));
+  gap: clamp(0.25rem, 1.1vh, 0.75rem);
+  width: min(100%, 56rem);
+  flex: 1;
+  min-height: 0;
+  max-height: 40rem;
+  margin-bottom: clamp(0.4rem, 1.6vh, 1rem);
+  padding: clamp(0.25rem, 1.1vh, 0.75rem);
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: clamp(0.9rem, 2.6vh, 1.5rem);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  perspective: 1200px;
+}
+
+.mp-carta {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  border-radius: clamp(0.6rem, 2vh, 1rem);
+  cursor: pointer;
+}
+.mp-carta:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 2px;
+}
+
+.mp-interior {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mp-carta.volteada .mp-interior {
+  transform: rotateY(180deg);
+}
+.mp-carta:not(.volteada):hover .mp-interior {
+  transform: translateY(-3px);
+}
+
+.mp-cara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 3px solid #fff;
+  border-radius: inherit;
+  box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.22);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.mp-dorso {
+  font-size: clamp(1.2rem, 4vh, 2.5rem);
+  font-size: 52cqmin;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(135deg, #f87171, #fb923c);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.mp-frente {
+  font-size: clamp(1.5rem, 5vh, 3rem);
+  font-size: 62cqmin;
+  background: #fff;
+  transform: rotateY(180deg);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+.mp-frente.es-palabra {
+  font-size: clamp(0.85rem, 3vh, 1.75rem);
+  font-size: min(44cqh, calc(150cqw / var(--len, 6)));
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--pizarra-800);
+  text-align: center;
+  filter: none;
+}
+
+.mp-carta.pareja .mp-frente {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+.mp-carta.pareja {
+  cursor: default;
+}
+.mp-carta.pareja .mp-interior {
+  animation: mp-brinco 0.5s ease-out;
+}
+
+@keyframes mp-brinco {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -8%;
+  }
+}
+
+.mp-opciones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 74rem;
+  margin: 0 auto;
+}

@@ -1,0 +1,107 @@
+.gl-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.2rem, 1vh, 1rem) clamp(0.25rem, 1.6vw, 1.25rem);
+  width: 100%;
+  max-width: 62rem;
+  min-height: clamp(6rem, min(34vh, 40vw), 18rem);
+}
+
+.globo-svg {
+  height: clamp(5.5rem, min(27vh, 30vw), 15rem);
+  width: auto;
+  overflow: visible;
+}
+
+.balloon-wrap:nth-child(6n + 1) {
+  margin-top: 0;
+}
+.balloon-wrap:nth-child(6n + 2) {
+  margin-top: clamp(0.5rem, 3.5vh, 2rem);
+}
+.balloon-wrap:nth-child(6n + 3) {
+  margin-top: clamp(0.2rem, 1vh, 0.6rem);
+}
+.balloon-wrap:nth-child(6n + 4) {
+  margin-top: clamp(0.6rem, 4.5vh, 2.5rem);
+}
+.balloon-wrap:nth-child(6n + 5) {
+  margin-top: clamp(0rem, 0.4vh, 0.25rem);
+}
+.balloon-wrap:nth-child(6n + 6) {
+  margin-top: clamp(0.4rem, 2.8vh, 1.75rem);
+}
+
+.balloon-wrap {
+  animation: float 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+.balloon {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.18));
+}
+.balloon:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+.balloon:focus-visible {
+  outline: 4px solid #fff;
+  border-radius: 2rem;
+}
+.balloon:disabled {
+  cursor: default;
+}
+
+@keyframes enter {
+  0% {
+    transform: translateY(260px) scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.enter {
+  animation: enter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes burst {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.burst {
+  animation: burst 0.35s ease-out forwards;
+  pointer-events: none;
+}
+
+.gl-salir eduki-back {
+  display: flex;
+  justify-content: center;
+}
