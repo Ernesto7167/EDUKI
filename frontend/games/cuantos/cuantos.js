@@ -111,6 +111,7 @@ function newRound() {
 
   renderProgress(results, TOTAL_ROUNDS);
   say("¡Cuenta y elige el número! 👇");
+  setTimeout(() => speak(current.question), 300);
   speak(current.question);
 }
 
@@ -165,16 +166,15 @@ function chooseAnswer(e, btn, v) {
     btn.classList.add("glow", "correcta");
 
     const word = current.n === 1 ? current.t.s : current.t.p;
-    const msg = `${pick(praises)} Hay ${current.n} ${word} 🎉`;
+    const msg = `${pick(praises)} Hay ${current.n} ${word} `;
     say(msg);
-    speak(msg);
     celebrate();
 
-    setTimeout(() => {
+    Promise.all([speak(msg), esperar(1800)]).then(() => {
       round++;
       if (round >= TOTAL_ROUNDS) terminar();
       else newRound();
-    }, 2600);
+    });
   } else {
     hadMistake = true;
     btn.classList.remove("pop-in");
